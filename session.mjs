@@ -99,10 +99,10 @@ export function startInterview(scenarioId, directory, { fromGitHub = false } = {
     const destination = resolve(directory);
     const root = join(realpathSync(dirname(destination)), basename(destination));
     mkdirSync(root, { mode: 0o700 });
-    const source = fileURLToPath(new URL(starter, import.meta.url));
+    const source = starter ? fileURLToPath(new URL(starter, import.meta.url)) : null;
     try {
         git(root, ['init', '--quiet', '--template=', '--object-format=sha1', '--initial-branch=training']);
-        if (fromGitHub) {
+        if (fromGitHub || !source) {
             const { repositoryUrl, tag } = getPublicStarter(brief);
             const ref = `refs/tags/${tag}`;
             git(root, ['-c', 'http.followRedirects=false', 'fetch', '--quiet', '--depth=1', '--no-tags',
@@ -195,9 +195,9 @@ export function getFollowUp(directory, number) {
     let question = definition.brief.followUps[number - 1];
     if (number === 1 && !status.check && status.changedFiles) {
         question = 'Your current changes have no check result. Which changed line would you test first, and what output would prove your fix?';
-    } else if (number === 1 && status.check?.passed === false) {
+    } else if (number === 1 && status.check?.passed === false && definition.checkFollowUps) {
         question = definition.checkFollowUps.failing;
-    } else if (number === 1 && status.check?.passed) {
+    } else if (number === 1 && status.check?.passed && definition.checkFollowUps) {
         question = definition.checkFollowUps.passing;
     }
     return {
@@ -216,7 +216,8 @@ export function runChecks(directory) {
     }
     const before = captureChanges(root, session.baseline);
     if (before.untrackedFiles) throw new Error('Inspect your new files and stage the interview changes before running the checks.');
-    const publicTest = fileURLToPath(new URL(`${definition.starter}test/public.test.mjs`, import.meta.url));
+    const checkFile = definition.publicChecks ?? `${definition.starter}test/public.test.mjs`;
+    const publicTest = fileURLToPath(new URL(checkFile, import.meta.url));
     const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', publicTest], {
         cwd: root, env: { PATH: process.env.PATH, ACESTACK_TRAINING_PROJECT: root },
         encoding: 'utf8', timeout: 20_000, maxBuffer: 256 * 1024,
