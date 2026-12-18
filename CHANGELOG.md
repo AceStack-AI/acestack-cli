@@ -23,3 +23,7 @@ Initial public source and GitHub release. The client opens ten pinned Quick Labs
 ## v0.1.6
 
 - Preview the changed editable files for independent project checks. Where the workspace offers verification, confirm the upload to get an isolated runner result in Progress.
+
+## v0.1.7
+
+- Include the editable source lists for all sixteen pinned project exercises, including the two Python projects. The paired workspace shows when independent checks are available.

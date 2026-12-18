@@ -323,6 +323,12 @@
       "src/queue/waiting.mjs",
       "src/server.mjs",
       "src/web/api.mjs"
+    ],
+    "verificationSources": [
+      "src/app/simulate.mjs",
+      "src/app/timeline.mjs",
+      "src/metrics/quantile.mjs",
+      "src/metrics/report.mjs"
     ]
   },
   {
@@ -366,6 +372,13 @@
       "src/queue/waiting.mjs",
       "src/server.mjs",
       "src/web/api.mjs"
+    ],
+    "verificationSources": [
+      "src/app/simulate.mjs",
+      "src/app/transitions.mjs",
+      "src/queue/admission.mjs",
+      "src/queue/slots.mjs",
+      "src/queue/waiting.mjs"
     ]
   },
   {
@@ -408,6 +421,13 @@
       "src/server.mjs",
       "src/storage/receipts.mjs",
       "src/web/reports.mjs"
+    ],
+    "verificationSources": [
+      "src/app/operator.mjs",
+      "src/app/reconcile.mjs",
+      "src/domain/record.mjs",
+      "src/domain/window.mjs",
+      "src/storage/receipts.mjs"
     ]
   },
   {
@@ -450,6 +470,12 @@
       "src/server.mjs",
       "src/storage/receipts.mjs",
       "src/web/reports.mjs"
+    ],
+    "verificationSources": [
+      "src/adapter/current.mjs",
+      "src/adapter/legacy.mjs",
+      "src/adapter/normalize.mjs",
+      "src/app/importer.mjs"
     ]
   },
   {
@@ -489,6 +515,13 @@
       "src/domain/state.mjs",
       "src/protocol/catalog.mjs",
       "src/protocol/response.mjs",
+      "src/storage/checkpoints.mjs",
+      "src/storage/effects.mjs"
+    ],
+    "verificationSources": [
+      "src/app/execute.mjs",
+      "src/app/runtime.mjs",
+      "src/domain/approval.mjs",
       "src/storage/checkpoints.mjs",
       "src/storage/effects.mjs"
     ]
@@ -532,6 +565,12 @@
       "src/protocol/response.mjs",
       "src/storage/checkpoints.mjs",
       "src/storage/effects.mjs"
+    ],
+    "verificationSources": [
+      "src/app/execute.mjs",
+      "src/app/runtime.mjs",
+      "src/protocol/catalog.mjs",
+      "src/protocol/response.mjs"
     ]
   },
   {
@@ -573,6 +612,12 @@
       "src/startup/config.mjs",
       "src/startup/listener.mjs",
       "src/storage/notices.mjs"
+    ],
+    "verificationSources": [
+      "src/app/notices.mjs",
+      "src/ci/check.mjs",
+      "src/ci/map.mjs",
+      "src/ci/report.mjs"
     ]
   },
   {
@@ -614,6 +659,11 @@
       "src/startup/config.mjs",
       "src/startup/listener.mjs",
       "src/storage/notices.mjs"
+    ],
+    "verificationSources": [
+      "src/startup/app.mjs",
+      "src/startup/config.mjs",
+      "src/startup/listener.mjs"
     ]
   },
   {
@@ -661,6 +711,12 @@
       "ml_lab",
       "tests",
       "notebooks"
+    ],
+    "verificationSources": [
+      "ml_lab/evaluate.py",
+      "ml_lab/preprocess.py",
+      "ml_lab/split.py",
+      "ml_lab/train.py"
     ]
   },
   {
@@ -708,6 +764,12 @@
       "ml_lab",
       "tests",
       "notebooks"
+    ],
+    "verificationSources": [
+      "ml_lab/monitor.py",
+      "ml_lab/registry.py",
+      "ml_lab/schema.py",
+      "ml_lab/serve.py"
     ]
   }
 ]
