@@ -3,7 +3,7 @@
 This package runs original, pinned repository exercises. It requires Node 22 or newer and Git. The verified environment is macOS with Node 22 and 24 and Git 2.52.0.
 
 ```sh
-npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.6/acestackai-repository-interview-0.1.6.tgz
+npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.7/acestackai-repository-interview-0.1.7.tgz
 acestack doctor
 ```
 
