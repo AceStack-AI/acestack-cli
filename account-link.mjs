@@ -63,6 +63,7 @@ async function request(url, endpoint, { method = 'GET', token, body, allowExpire
     const response = await new Promise((accept, reject) => {
         const outgoing = transport(target, {
             method,
+            ...(target.protocol === 'https:' ? { rejectUnauthorized: true } : {}),
             headers: {
                 ...(token ? { 'x-acestack-repository-token': token } : {}),
                 ...(payload ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(payload) } : {}),

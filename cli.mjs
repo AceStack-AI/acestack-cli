@@ -8,8 +8,8 @@ import { checkInstallation, getDiff, getDiffExcerpt, getInterview, getReport, ru
 const help = `AceStack AI repository interview
 
   acestack doctor
-  acestack tasks
-  acestack interview start TASK_ID --dir PATH
+  acestack tasks [--role ROLE]
+  acestack interview start TASK_ID[/vVERSION] --dir PATH [--from-github]
   acestack interview status --dir PATH
   acestack interview diff --dir PATH
   acestack interview excerpt --dir PATH --file FILE --hunk NUMBER
@@ -43,7 +43,9 @@ async function main() {
             link: { type: 'string' },
             file: { type: 'string' },
             hunk: { type: 'string' },
+            role: { type: 'string' },
             'allow-local-code': { type: 'boolean' },
+            'from-github': { type: 'boolean' },
             help: { type: 'boolean' },
         },
     });
@@ -53,7 +55,10 @@ async function main() {
     }
     const [command, action, scenarioId] = positionals;
     if (positionals.length === 1 && command === 'doctor') return emit(checkInstallation());
-    if (positionals.length === 1 && command === 'tasks') return emit(listScenarios());
+    if (positionals.length === 1 && command === 'tasks') {
+        const role = values.role?.trim().toLowerCase();
+        return emit(listScenarios().filter((entry) => !role || entry.role.toLowerCase() === role));
+    }
     if (!values.dir?.trim()) throw new Error('Supply the explicit training directory with --dir PATH.');
 
     if (positionals.length === 1 && command === 'mcp') {
@@ -61,7 +66,9 @@ async function main() {
         return serve(values.dir);
     }
     if (command !== 'interview' || positionals.length > 3) throw new Error('Unknown command. Use --help.');
-    if (action === 'start' && scenarioId) return emit(startInterview(scenarioId, values.dir));
+    if (action === 'start' && scenarioId) {
+        return emit(startInterview(scenarioId, values.dir, { fromGitHub: values['from-github'] }));
+    }
     if (positionals.length !== 2) throw new Error('Unknown interview command. Use --help.');
     switch (action) {
         case 'status': return emit(getInterview(values.dir));

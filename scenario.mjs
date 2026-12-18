@@ -308,5 +308,11 @@ const definitions = [
     },
 ];
 
-export const listScenarios = () => definitions.map(({ brief }) => brief);
+export const getPublicStarter = ({ id, baselineSha }) => ({
+    repositoryUrl: `https://github.com/AceStack-AI/${id}`,
+    tag: 'training-v1',
+    baselineSha,
+});
+
+export const listScenarios = () => definitions.map(({ brief }) => ({ ...brief, starter: getPublicStarter(brief) }));
 export const getScenarioDefinition = (id) => definitions.find(({ brief }) => brief.id === id);
