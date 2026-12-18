@@ -18,6 +18,7 @@ const help = `AceStack AI repository interview
   acestack interview report --dir PATH
   acestack interview connect --dir PATH --link URL
   acestack interview sync --dir PATH
+  acestack interview verify --dir PATH [--allow-source-upload]
   acestack interview disconnect --dir PATH
   acestack mcp --dir PATH
 `;
@@ -45,6 +46,7 @@ async function main() {
             hunk: { type: 'string' },
             role: { type: 'string' },
             'allow-local-code': { type: 'boolean' },
+            'allow-source-upload': { type: 'boolean' },
             'from-github': { type: 'boolean' },
             help: { type: 'boolean' },
         },
@@ -90,6 +92,12 @@ async function main() {
         case 'sync': {
             const { syncAccount } = await import('./account-link.mjs');
             return emit(await syncAccount(values.dir));
+        }
+        case 'verify': {
+            const { verifyAccount } = await import('./account-link.mjs');
+            const result = await verifyAccount(values.dir, { upload: values['allow-source-upload'] });
+            if (result.status === 'FAILED') process.exitCode = 1;
+            return emit(result);
         }
         case 'disconnect': {
             const { disconnectAccount } = await import('./account-link.mjs');

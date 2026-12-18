@@ -19,3 +19,7 @@ Initial public source and GitHub release. The client opens ten pinned Quick Labs
 
 - List and open all sixteen pinned project challenges across eight public repositories.
 - Run the published ML regression with Python and show the bounded diff for its source and tests.
+
+## v0.1.6
+
+- Preview the changed editable files for independent project checks. Where the workspace offers verification, confirm the upload to get an isolated runner result in Progress.

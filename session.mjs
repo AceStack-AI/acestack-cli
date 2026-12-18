@@ -258,3 +258,30 @@ export function getReport(directory) {
         assessment: 'local-public-check-evidence',
     };
 }
+
+export function repositorySourceSnapshot(directory) {
+    const { root, session, definition } = readSession(directory);
+    if (!definition.verificationSources) throw new Error('Independent checks are unavailable for this exercise.');
+    const before = publicStatus(root, session, definition);
+    if (!before.submitted) throw new Error('Run the public checks and submit before requesting independent checks.');
+    const paths = git(root, ['diff', ...diffOptions, '--name-only', '-z', session.baseline, '--', ...definition.verificationSources])
+        .split('\0').filter(Boolean).sort();
+    if (!paths.length) throw new Error('Make a change to an editable source file before requesting independent checks.');
+    const files = paths.map(path => {
+        const absolute = join(root, path);
+        if (realpathSync(absolute) !== absolute || !lstatSync(absolute).isFile()) {
+            throw new Error('Verification needs regular files inside the checkout.');
+        }
+        const content = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(absolute));
+        if (content.includes('\0')) throw new Error('Verification accepts text source files only.');
+        return { path, content };
+    });
+    const encoded = JSON.stringify(files);
+    if (Buffer.byteLength(encoded) > 96 * 1024) throw new Error('The project source changes exceed the verification limit.');
+    const after = publicStatus(root, session, definition);
+    if (after.patchSha256 !== before.patchSha256 || !after.submitted) {
+        throw new Error('The checkout changed. Run the public checks and submit this version again.');
+    }
+    return { checkoutId: session.id, patchSha256: before.patchSha256,
+        sourceSha256: createHash('sha256').update(encoded).digest('hex'), files };
+}
