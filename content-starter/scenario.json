@@ -1,0 +1,12 @@
+{
+  "id": "publish-reviewed-content-revision",
+  "version": 1,
+  "family": "AI Content Platform",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": [
+    "src/publish.mjs",
+    "test"
+  ],
+  "publicTests": "test/public.test.mjs"
+}

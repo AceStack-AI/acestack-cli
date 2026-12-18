@@ -1,0 +1,7 @@
+{
+  "acceptedEventTypes": [
+    "settled",
+    "failed",
+    "review_pending"
+  ]
+}

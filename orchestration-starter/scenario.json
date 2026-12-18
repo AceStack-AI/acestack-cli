@@ -1,0 +1,12 @@
+{
+  "id": "resume-approved-agent-draft",
+  "version": 1,
+  "family": "Agent Orchestration",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": [
+    "src/resume.mjs",
+    "test"
+  ],
+  "publicTests": "test/public.test.mjs"
+}

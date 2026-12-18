@@ -1,0 +1,5 @@
+{
+  "minimumRevisionPolicy": "most-recent",
+  "allowedPolicyState": "active",
+  "resultOrder": ["score-desc", "policy-id-asc"]
+}

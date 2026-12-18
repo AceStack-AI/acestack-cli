@@ -1,0 +1,9 @@
+{
+  "id": "guard-cohort-rollout",
+  "version": 1,
+  "family": "AI Evaluation and Observability",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": ["src/release-gate.mjs", "test"],
+  "publicTests": "test/public.test.mjs"
+}

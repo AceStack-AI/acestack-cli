@@ -1,0 +1,12 @@
+{
+  "id": "shape-mcp-tool-results",
+  "version": 1,
+  "family": "MCP and Tool Integration",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": [
+    "src/dispatch.mjs",
+    "test"
+  ],
+  "publicTests": "test/public.test.mjs"
+}

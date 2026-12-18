@@ -1,0 +1,9 @@
+{
+  "id": "verify-support-handoff",
+  "version": 1,
+  "family": "AI Customer Support",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": ["src/decision.mjs", "test"],
+  "publicTests": "test/public.test.mjs"
+}

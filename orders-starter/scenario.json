@@ -1,0 +1,9 @@
+{
+  "id": "amend-order-before-cutoff",
+  "version": 1,
+  "family": "E-commerce and Order Management",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": ["src/amendment.mjs", "test"],
+  "publicTests": "test/public.test.mjs"
+}

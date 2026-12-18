@@ -1,0 +1,37 @@
+{
+  "name": "@acestackai/repository-interview",
+  "version": "0.1.2",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "acestack": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "cli.mjs",
+    "account-link.mjs",
+    "session.mjs",
+    "mcp.mjs",
+    "scenario.mjs",
+    "starter",
+    "evaluation-starter",
+    "notification-starter",
+    "support-starter",
+    "orders-starter",
+    "dashboard-starter",
+    "settlements-starter",
+    "content-starter",
+    "tool-bridge-starter",
+    "orchestration-starter"
+  ],
+  "scripts": {
+    "test": "node --test integration.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}

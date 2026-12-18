@@ -1,0 +1,12 @@
+{
+  "id": "reconcile-synthetic-settlements",
+  "version": 1,
+  "family": "Payment and Webhook Service",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": [
+    "src/reconcile.mjs",
+    "test"
+  ],
+  "publicTests": "test/public.test.mjs"
+}

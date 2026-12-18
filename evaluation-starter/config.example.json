@@ -1,0 +1,5 @@
+{
+  "minimumPairs": 3,
+  "maxRegressionRate": 0.25,
+  "requiredCohorts": ["self-service", "assisted-onboarding"]
+}

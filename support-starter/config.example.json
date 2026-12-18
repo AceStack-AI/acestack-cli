@@ -1,0 +1,4 @@
+{
+  "enabledIntent": "shipment_status",
+  "handoffQueue": "order-support"
+}

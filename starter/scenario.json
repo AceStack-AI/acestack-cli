@@ -1,0 +1,9 @@
+{
+  "id": "retrieve-current-policy",
+  "version": 1,
+  "family": "RAG and Document Search",
+  "durationMinutes": 40,
+  "aiPolicy": "optional",
+  "editable": ["src/retrieve.mjs", "test"],
+  "publicTests": "test/public.test.mjs"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "measure-active-workspaces",
+  "version": 1,
+  "family": "SaaS Dashboard",
+  "durationMinutes": 45,
+  "aiPolicy": "optional",
+  "editable": [
+    "src/summary.mjs",
+    "test"
+  ],
+  "publicTests": "test/public.test.mjs"
+}
