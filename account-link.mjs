@@ -6,7 +6,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 import { scenario } from './scenario.mjs';
-import { getReport } from './session.mjs';
+import { getReport, repositorySourceSnapshot } from './session.mjs';
 
 const tokenPattern = /^[a-f0-9]{64}$/;
 const maxResponseBytes = 16_384;
@@ -56,7 +56,7 @@ function readLink(checkoutId, allowMissing = false) {
     }
 }
 
-async function request(url, endpoint, { method = 'GET', token, body, allowExpired = false } = {}) {
+async function request(url, endpoint, { method = 'GET', token, body, allowExpired = false, timeoutMs = 10_000 } = {}) {
     const target = new URL(url + endpoint);
     const transport = target.protocol === 'https:' ? httpsRequest : httpRequest;
     const payload = body ? JSON.stringify(body) : undefined;
@@ -68,7 +68,7 @@ async function request(url, endpoint, { method = 'GET', token, body, allowExpire
                 ...(token ? { 'x-acestack-repository-token': token } : {}),
                 ...(payload ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(payload) } : {}),
             },
-            signal: AbortSignal.timeout(10_000),
+            signal: AbortSignal.timeout(timeoutMs),
         }, accept);
         outgoing.once('error', reject);
         outgoing.end(payload);
@@ -117,9 +117,13 @@ export async function connectAccount(directory, link, code) {
     return { connected: true, expiresAt: pair.expiresAt };
 }
 
-export async function syncAccount(directory) {
+export async function syncAccount(directory, sourceSnapshot) {
     const report = getReport(directory);
     if (report.untrackedFiles > 0) throw new Error('Review and stage untracked interview files before syncing.');
+    if (sourceSnapshot && (sourceSnapshot.checkoutId !== report.id
+        || sourceSnapshot.patchSha256 !== report.patchSha256 || !report.submitted)) {
+        throw new Error('The checkout changed. Run the public checks and submit this version again.');
+    }
     const { token, url } = readLink(report.id);
     const current = await request(url, '/evidence', { token });
     if (current?.scenario !== report.scenario || current.version !== report.version || current.baseline !== report.baseline) {
@@ -130,10 +134,26 @@ export async function syncAccount(directory) {
         token,
         body: {
             checkoutId: report.id, patchSha256: report.patchSha256, changedFiles: report.changedFiles,
+            ...(sourceSnapshot ? { sourceSha256: sourceSnapshot.sourceSha256 } : {}),
             check: report.check ? { passed: report.check.passed, cases: report.check.cases } : null,
             submitted: report.submitted, revision: current.revision,
         },
     });
+}
+
+export async function verifyAccount(directory, { upload = false } = {}) {
+    const snapshot = repositorySourceSnapshot(directory);
+    if (!upload) {
+        return { sourceFiles: snapshot.files.map(({ path }) => path), sourceSha256: snapshot.sourceSha256,
+            command: 'Pass --allow-source-upload to send these project source files for independent checks.' };
+    }
+    const { url, token } = readLink(snapshot.checkoutId);
+    const current = await syncAccount(directory, snapshot);
+    if (current?.revision === undefined || current.evidence?.patchSha256 !== snapshot.patchSha256 || !current.evidence?.submitted) {
+        throw new Error('The checkout changed. Run the public checks and submit this version again.');
+    }
+    return request(url, '/verification', { method: 'POST', token, timeoutMs: 90_000,
+        body: { ...snapshot, revision: current.revision } });
 }
 
 export async function disconnectAccount(directory) {

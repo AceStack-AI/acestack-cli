@@ -38,6 +38,12 @@
       "src/web/http.mjs",
       "src/web/rollout-view.mjs",
       "src/web/router.mjs"
+    ],
+    "verificationSources": [
+      "src/app/assistant-service.mjs",
+      "src/domain/operations.mjs",
+      "src/storage/event-log.mjs",
+      "src/web/client.mjs"
     ]
   },
   {
@@ -79,6 +85,12 @@
       "src/web/http.mjs",
       "src/web/rollout-view.mjs",
       "src/web/router.mjs"
+    ],
+    "verificationSources": [
+      "src/app/rollout-service.mjs",
+      "src/domain/cohorts.mjs",
+      "src/domain/rollout.mjs",
+      "src/web/rollout-view.mjs"
     ]
   },
   {
@@ -122,6 +134,12 @@
       "src/storage/corpus.mjs",
       "src/storage/index.mjs",
       "src/web/http.mjs"
+    ],
+    "verificationSources": [
+      "src/domain/chunk.mjs",
+      "src/domain/citations.mjs",
+      "src/domain/retrieve.mjs",
+      "src/storage/corpus.mjs"
     ]
   },
   {
@@ -165,6 +183,12 @@
       "src/storage/corpus.mjs",
       "src/storage/index.mjs",
       "src/web/http.mjs"
+    ],
+    "verificationSources": [
+      "src/app/index-worker.mjs",
+      "src/domain/chunk.mjs",
+      "src/storage/corpus.mjs",
+      "src/storage/index.mjs"
     ]
   },
   {
@@ -201,6 +225,12 @@
       "src/cli.mjs",
       "src/data/read.mjs",
       "src/data/schema.mjs",
+      "src/metrics/join.mjs",
+      "src/metrics/slices.mjs",
+      "src/metrics/summary.mjs",
+      "src/policy/gate.mjs"
+    ],
+    "verificationSources": [
       "src/metrics/join.mjs",
       "src/metrics/slices.mjs",
       "src/metrics/summary.mjs",
@@ -245,6 +275,11 @@
       "src/metrics/slices.mjs",
       "src/metrics/summary.mjs",
       "src/policy/gate.mjs"
+    ],
+    "verificationSources": [
+      "src/audit/audit-criterion.mjs",
+      "src/audit/report.mjs",
+      "src/audit/spans.mjs"
     ]
   },
   {

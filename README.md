@@ -3,7 +3,7 @@
 This package runs original, pinned repository exercises. It requires Node 22 or newer and Git. The verified environment is macOS with Node 22 and 24 and Git 2.52.0.
 
 ```sh
-npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.5/acestackai-repository-interview-0.1.5.tgz
+npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.6/acestackai-repository-interview-0.1.6.tgz
 acestack doctor
 ```
 
@@ -70,7 +70,16 @@ acestack interview sync --dir ./retrieval-practice
 
 Refresh the synced report in the workspace. The session appears under **Progress → Sessions**. The report records the pinned revision, fingerprint, check summary and submission state. The checks are candidate-reported evidence. When the workspace offers **Start technical defense**, open it to speak or write an answer about the submitted report. Progress opens the defense and its review when an evaluator is available. Project Deep Dive uses the existing account access rules.
 
-Run `interview status` again to resume after closing the terminal. Changing the candidate diff invalidates the displayed result for the previous diff. Repeating `submit` on the same verified diff returns its existing receipt. The report and the local state store bounded metadata and a patch digest. The CLI does not upload source, tests, notes or agent transcripts.
+Run `interview status` again to resume after closing the terminal. Changing the candidate diff invalidates the displayed result for the previous diff. Repeating `submit` on the same verified diff returns its existing receipt. The report and sync store bounded metadata and a patch digest. Tests, notes and agent transcripts stay on your device.
+
+When the workspace offers independent checks, preview the changed source files that the checker can receive.
+
+```bash
+acestack interview verify --dir ./your-project
+acestack interview verify --dir ./your-project --allow-source-upload
+```
+
+The first command shows file names and a fingerprint. Review the diff before running the second command. It sends the changed editable source files, up to 96 KiB, and saves the isolated runner's result as a separate attempt in Progress. The attempt retains the submitted source used to reproduce the result. The workspace keeps the local report available while an independent check is pending or unavailable.
 
 Use **Disconnect checkout** in the signed-in workspace or run `acestack interview disconnect --dir ./retrieval-practice`. This revokes the checkout credential and any outstanding pairing code. The terminal command also clears the local credential. The saved report and defense attempts remain available. Pair the checkout again to sync new work.
 
@@ -80,16 +89,16 @@ Use **Disconnect checkout** in the signed-in workspace or run `acestack intervie
 | --- | --- |
 | Local execution | The checkout reports a patch fingerprint, changed-file count and public check summary for the pinned exercise. Sync saves that receipt. |
 | Candidate explanation | The spoken or written defense explains the change, the check input and its expected observation. Criterion feedback cites the submitted explanation. |
-| Independent execution | The local preview has no independent execution result. Receipt counts and pass flags are excluded from the evaluator input. |
+| Independent execution | When offered, an isolated runner tests the submitted source from the paired checkout and records its own result in Progress. |
 | Missing evidence | A missing local check is shown as pending. A criterion with no supporting explanation receives no credit. |
 
 The written defense accepts one optional candidate-selected diff hunk. Preview a hunk with `acestack interview excerpt --dir ./retrieval-practice --file src/retrieve.mjs --hunk 1`. Choose a changed file in `src` or `test` and a hunk number from the local diff. The command prints one bounded text excerpt locally. Review it for private information, then paste it into **Add a diff excerpt** and submit the written defense. It travels and is retained with that answer. The evaluator can use the hunk to interpret the explanation, while rubric quotations come from the explanation itself.
 
-## Local execution and future remote transport
+## Local execution and MCP transport
 
 `interview check --allow-local-code` runs candidate code as the current OS user. The path checks, timeout, and output bounds protect the workflow. The process still has the OS user's permissions. Treat AI-generated changes like any other code before running them.
 
-Any future remote transport should preserve the existing seven read-only MCP capabilities and leave repository execution local by default. Require TLS, candidate authentication, short-lived audience-scoped session credentials, explicit revocation, and separate repository/report authorization. Any transfer of selected source needs candidate review and a purpose-specific retention policy. A future independently executed check would need an isolated runner and its own separately attributed receipt. Stdio and loopback remain the supported local transports.
+MCP tools use local stdio. The separate account connection uses HTTPS on AceStack AI and accepts loopback URLs for development. Independent execution starts only when you confirm the source upload.
 
 ## Connect via MCP
 
