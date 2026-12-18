@@ -5,7 +5,7 @@ import { devNull } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getScenarioDefinition } from './scenario.mjs';
+import { getPublicStarter, getScenarioDefinition } from './scenario.mjs';
 
 const sessionFile = '.acestack-session.json';
 const timestamp = '2026-12-12T12:00:00Z';
@@ -28,10 +28,10 @@ const gitEnvironment = {
     GIT_TERMINAL_PROMPT: '0',
 };
 
-function git(root, args) {
+function git(root, args, timeout = 5000) {
     const result = spawnSync('git', ['-c', 'core.hooksPath=' + devNull, '-c', 'core.fsmonitor=false',
         '-c', 'core.autocrlf=false', '-c', 'commit.gpgSign=false', ...args], {
-        cwd: root, env: gitEnvironment, encoding: 'utf8', timeout: 5000, maxBuffer: 2 * 1024 * 1024,
+        cwd: root, env: gitEnvironment, encoding: 'utf8', timeout, maxBuffer: 2 * 1024 * 1024,
     });
     if (result.error || result.status !== 0) throw new Error(`Git ${args[0]} failed. Check that Git is installed and the training checkout is intact.`);
     return result.stdout;
@@ -89,36 +89,54 @@ export function checkInstallation() {
     return { node: process.versions.node, git: git(process.cwd(), ['--version']).trim(), cli: version };
 }
 
-export function startInterview(scenarioId, directory) {
-    const definition = getScenarioDefinition(scenarioId);
-    if (!definition) throw new Error('Unknown repository exercise. Run `acestack tasks`.');
+export function startInterview(scenarioId, directory, { fromGitHub = false } = {}) {
+    const [id, version, ...extra] = scenarioId.split('/');
+    const definition = getScenarioDefinition(id);
+    if (!definition || extra.length || (version !== undefined && version !== `v${definition.brief.version}`)) {
+        throw new Error('Unknown repository exercise or version. Run `acestack tasks`.');
+    }
     const { brief, starter, baselinePaths, supplementalPaths = [] } = definition;
     const destination = resolve(directory);
     const root = join(realpathSync(dirname(destination)), basename(destination));
     mkdirSync(root, { mode: 0o700 });
     const source = fileURLToPath(new URL(starter, import.meta.url));
-    for (const entry of baselinePaths) {
-        cpSync(join(source, entry), join(root, entry), { recursive: true });
-    }
-    git(root, ['init', '--quiet', '--template=', '--object-format=sha1', '--initial-branch=training']);
-    git(root, ['add', '--', ...baselinePaths]);
-    git(root, ['commit', '--quiet', '-m', 'Training baseline']);
-    const baseline = git(root, ['rev-parse', 'HEAD']).trim();
-    if (baseline !== brief.baselineSha) throw new Error('The training repository failed its pinned version check.');
-    if (supplementalPaths.length) {
+    try {
+        git(root, ['init', '--quiet', '--template=', '--object-format=sha1', '--initial-branch=training']);
+        if (fromGitHub) {
+            const { repositoryUrl, tag } = getPublicStarter(brief);
+            const ref = `refs/tags/${tag}`;
+            git(root, ['-c', 'http.followRedirects=false', 'fetch', '--quiet', '--depth=1', '--no-tags',
+                '--no-recurse-submodules', '--', repositoryUrl + '.git', ref], 30_000);
+            const fetched = git(root, ['rev-parse', '--verify', 'FETCH_HEAD^{commit}']).trim();
+            if (fetched !== brief.baselineSha) throw new Error('The training repository failed its pinned version check.');
+            git(root, ['checkout', '--quiet', '--detach', fetched]);
+        } else {
+            for (const entry of baselinePaths) {
+                cpSync(join(source, entry), join(root, entry), { recursive: true });
+            }
+            git(root, ['add', '--', ...baselinePaths]);
+            git(root, ['commit', '--quiet', '-m', 'Training baseline']);
+            if (git(root, ['rev-parse', 'HEAD']).trim() !== brief.baselineSha) {
+                throw new Error('The training repository failed its pinned version check.');
+            }
+        }
+
         for (const entry of supplementalPaths) {
             cpSync(join(source, entry), join(root, entry));
         }
         const gitInfo = join(root, '.git', 'info');
         mkdirSync(gitInfo, { recursive: true });
         writeFileSync(join(gitInfo, 'exclude'), [...supplementalPaths, sessionFile].map(entry => `/${entry}\n`).join(''));
+        const session = {
+            id: randomUUID(), scenario: brief.id, version: brief.version,
+            baseline: brief.baselineSha, startedAt: new Date().toISOString(),
+        };
+        writeSession(root, session);
+        return { folder: root, ...session };
+    } catch (error) {
+        rmSync(root, { recursive: true, force: true });
+        throw error;
     }
-    const session = {
-        id: randomUUID(), scenario: brief.id, version: brief.version,
-        baseline, startedAt: new Date().toISOString(),
-    };
-    writeSession(root, session);
-    return { folder: root, ...session };
 }
 
 function publicStatus(root, session) {

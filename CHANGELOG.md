@@ -3,3 +3,9 @@
 ## 0.1.2
 
 Initial public source and GitHub release. The client opens ten pinned Quick Labs, runs their supplied checks, and pairs a checkout with an HTTPS AceStack AI session. Doctor reports the installed client, Node.js and Git versions.
+
+## v0.1.3
+
+- Start a Quick Lab directly from its public GitHub repository with `--from-github`. The CLI checks the exact commit before opening it. The offline starter remains available.
+- Filter the task list by `--role` and select an explicit scenario version with `TASK_ID/v1`.
+- Require certificate validation when pairing over HTTPS. Document native MCP setup with a local checkout.

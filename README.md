@@ -3,7 +3,7 @@
 This package runs original, pinned repository exercises. It requires Node 22 or newer and Git. The verified environment is macOS with Node 22 and 24 and Git 2.52.0.
 
 ```sh
-npm install --global https://acestack.ai/downloads/acestack-repository-interview-0.1.2.tgz
+npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.3/acestackai-repository-interview-0.1.3.tgz
 acestack doctor
 ```
 
@@ -36,13 +36,13 @@ acestack tasks
 ## Run the interview
 
 ```bash
-acestack interview start retrieve-current-policy --dir ./retrieval-practice
+acestack interview start retrieve-current-policy/v1 --dir ./retrieval-practice --from-github
 acestack interview status --dir ./retrieval-practice
 acestack interview diff --dir ./retrieval-practice
 acestack interview check --dir ./retrieval-practice --allow-local-code
 ```
 
-The initial checkout reproduces three failing public cases. Read `retrieval-practice/README.md`, edit the project in your IDE, and add a regression check. Stage new files in `src` or `test` so they are included in evidence. Run `npm test` in the training repository for your own checks. The CLI's `check` command runs the four supplied cases against the candidate implementation. It uses your OS account and requires `--allow-local-code` after you inspect the changes.
+The command fetches the public GitHub tag, verifies its commit against the exercise version, and opens that commit. Omit `--from-github` for the bundled offline starter. The initial checkout reproduces three failing public cases. Read `retrieval-practice/README.md`, edit the project in your IDE, and add a regression check. Stage new files in `src` or `test` so they are included in evidence. Run `npm test` in the training repository for your own checks. The CLI's `check` command runs the four supplied cases against the candidate implementation. It uses your OS account and requires `--allow-local-code` after you inspect the changes.
 
 For the evaluation exercise, start a separate checkout with `acestack interview start guard-cohort-rollout --dir ./evaluation-practice`. Its README explains the release contract and its public checks. Use the usual status, diff, check and submit commands with that directory.
 
@@ -115,3 +115,5 @@ args = ["mcp", "--dir", "/absolute/path/to/retrieval-practice"]
 The first form is for Codex, the second is the stdio configuration shape for Claude Code and compatible MCP hosts. A generic coding assistant can use the repository README while you run the CLI commands. Seven read-only tools cover discovery, the pinned version, requirements, status, the bounded text diff, defense prompts based on local check state, and the report. The task candidate chooses when to run tests, submit or sync. Sync connects to the AceStack AI HTTPS site or a loopback preview and shares a diff fingerprint instead of source.
 
 Codex 0.146.0 used isolated stdio configuration to repeat the cohort rollout scenario on the integrated preview. It checked the pin, edited the checkout, passed four public checks, synchronized the receipt and retrieved the defense prompt. An earlier native receipt also has a linked browser defense and local model score in Progress. The generic MCP integration verified initialization, tool discovery, reads and invalid-input rejection. Claude Code and Cursor still await native verification.
+
+Use [the native MCP setup guide](MCP.md) to connect Codex, Claude Code or Cursor to the current checkout.
