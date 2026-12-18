@@ -3,7 +3,7 @@
 This package runs original, pinned repository exercises. It requires Node 22 or newer and Git. The verified environment is macOS with Node 22 and 24 and Git 2.52.0.
 
 ```sh
-npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.4/acestackai-repository-interview-0.1.4.tgz
+npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.5/acestackai-repository-interview-0.1.5.tgz
 acestack doctor
 ```
 
@@ -124,3 +124,14 @@ Use [the native MCP setup guide](MCP.md) to connect Codex, Claude Code or Cursor
 - [RAG Support Service](https://github.com/AceStack-AI/rag-support-service) — bind answers to active versioned evidence or repair an incremental index.
 
 Use `acestack tasks` for the exact IDs, versions and public pins. The CLI fetches the project from GitHub for the initial checkout. The project and supplied checks run locally after checkout. Sync records the local check result in the linked account session.
+
+### More project families
+
+- [Evaluation Release Pipeline](https://github.com/AceStack-AI/eval-release-pipeline)
+- [Inference Gateway](https://github.com/AceStack-AI/inference-gateway)
+- [Customer Delivery Connector](https://github.com/AceStack-AI/customer-delivery-connector)
+- [Agent Workflow Runtime](https://github.com/AceStack-AI/agent-workflow-runtime)
+- [Service Notice Board](https://github.com/AceStack-AI/ai-native-app-codebase)
+- [ML Training and Serving Lab](https://github.com/AceStack-AI/ml-training-serving-lab)
+
+For the ML exercises, install Python 3.11 or later and run `python3 --version`. The ML repository includes its notebook and deterministic inference fixtures.

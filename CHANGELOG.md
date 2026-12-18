@@ -14,3 +14,8 @@ Initial public source and GitHub release. The client opens ten pinned Quick Labs
 
 - Open four exact projects from AI Product Workbench and RAG Support Service.
 - Run the packaged public regression for the selected project against its checked-out source.
+
+## v0.1.5
+
+- List and open all sixteen pinned project challenges across eight public repositories.
+- Run the published ML regression with Python and show the bounded diff for its source and tests.

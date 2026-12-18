@@ -13,7 +13,7 @@ const maxDiffBytes = 48 * 1024;
 const maxExcerptBytes = 4096;
 const maxExcerptLines = 30;
 const diffOptions = ['--no-ext-diff', '--no-textconv', '--no-renames', '--no-color'];
-const exercisePaths = ['--', 'src', 'test'];
+const defaultExerciseRoots = ['src', 'test'];
 
 const gitEnvironment = {
     PATH: process.env.PATH,
@@ -73,10 +73,11 @@ function readSession(directory) {
     }
 }
 
-function captureChanges(root, baseline) {
-    const changed = git(root, ['diff', ...diffOptions, '--name-only', '-z', baseline, ...exercisePaths]).split('\0').filter(Boolean);
-    const untracked = git(root, ['ls-files', '--others', '--exclude-standard', '-z', ...exercisePaths]).split('\0').filter(Boolean);
-    const patch = git(root, ['diff', ...diffOptions, '--binary', baseline, ...exercisePaths]);
+function captureChanges(root, baseline, exerciseRoots) {
+    const paths = ['--', ...exerciseRoots];
+    const changed = git(root, ['diff', ...diffOptions, '--name-only', '-z', baseline, ...paths]).split('\0').filter(Boolean);
+    const untracked = git(root, ['ls-files', '--others', '--exclude-standard', '-z', ...paths]).split('\0').filter(Boolean);
+    const patch = git(root, ['diff', ...diffOptions, '--binary', baseline, ...paths]);
     return {
         changedFiles: changed.length,
         untrackedFiles: untracked.length,
@@ -139,8 +140,8 @@ export function startInterview(scenarioId, directory, { fromGitHub = false } = {
     }
 }
 
-function publicStatus(root, session) {
-    const changes = captureChanges(root, session.baseline);
+function publicStatus(root, session, definition) {
+    const changes = captureChanges(root, session.baseline, definition.exerciseRoots ?? defaultExerciseRoots);
     const check = session.check?.patchSha256 === changes.patchSha256 && changes.untrackedFiles === 0 ? session.check : null;
     return {
         id: session.id, scenario: session.scenario, version: session.version, baseline: session.baseline,
@@ -149,13 +150,13 @@ function publicStatus(root, session) {
 }
 
 export function getInterview(directory) {
-    const { root, session } = readSession(directory);
-    return publicStatus(root, session);
+    const { root, session, definition } = readSession(directory);
+    return publicStatus(root, session, definition);
 }
 
 export function getDiff(directory) {
-    const { root, session } = readSession(directory);
-    const patch = git(root, ['diff', ...diffOptions, session.baseline, ...exercisePaths]);
+    const { root, session, definition } = readSession(directory);
+    const patch = git(root, ['diff', ...diffOptions, session.baseline, '--', ...(definition.exerciseRoots ?? defaultExerciseRoots)]);
     if (/^(?:old mode|new mode|new file mode|deleted file mode) 120000$/m.test(patch)) {
         throw new Error('Remove symlinks from the training diff before opening it.');
     }
@@ -164,17 +165,19 @@ export function getDiff(directory) {
 }
 
 export function getDiffExcerpt(directory, file, hunk) {
-    if (!/^(?:src|test)\/[A-Za-z0-9._/-]+$/.test(file) || file.split('/').some(segment => !segment || segment === '.' || segment === '..')) {
-        throw new Error('Choose a changed file within src or test.');
+    const { root, session, definition } = readSession(directory);
+    const allowedRoots = definition.exerciseRoots ?? defaultExerciseRoots;
+    if (!/^[A-Za-z0-9._/-]+$/.test(file) || !allowedRoots.includes(file.split('/')[0]) || !file.includes('/')
+        || file.split('/').some(segment => !segment || segment === '.' || segment === '..')) {
+        throw new Error('Choose a changed file within the exercise directories.');
     }
     if (!Number.isSafeInteger(hunk) || hunk < 1) throw new Error('Choose a hunk number starting at 1.');
-    const { root, session } = readSession(directory);
     const patch = git(root, [
         '--literal-pathspecs', 'diff', ...diffOptions, '--unified=2', session.baseline, '--', file,
     ]);
     const headers = patch.match(/^diff --git .+$/gm);
     if (headers?.length !== 1 || headers[0] !== `diff --git a/${file} b/${file}`) {
-        throw new Error('Choose one changed file within src or test.');
+        throw new Error('Choose one changed file within the exercise directories.');
     }
     if (/^(?:old mode|new mode|new file mode|deleted file mode|index .+) 120000$/m.test(patch)) {
         throw new Error('Choose a text file from the training diff.');
@@ -191,7 +194,7 @@ export function getDiffExcerpt(directory, file, hunk) {
 
 export function getFollowUp(directory, number) {
     const { root, session, definition } = readSession(directory);
-    const status = publicStatus(root, session);
+    const status = publicStatus(root, session, definition);
     let question = definition.brief.followUps[number - 1];
     if (number === 1 && !status.check && status.changedFiles) {
         question = 'Your current changes have no check result. Which changed line would you test first, and what output would prove your fix?';
@@ -214,7 +217,8 @@ export function runChecks(directory) {
             throw new Error('Candidate source files must be contained in the training directory.');
         }
     }
-    const before = captureChanges(root, session.baseline);
+    const exerciseRoots = definition.exerciseRoots ?? defaultExerciseRoots;
+    const before = captureChanges(root, session.baseline, exerciseRoots);
     if (before.untrackedFiles) throw new Error('Inspect your new files and stage the interview changes before running the checks.');
     const checkFile = definition.publicChecks ?? `${definition.starter}test/public.test.mjs`;
     const publicTest = fileURLToPath(new URL(checkFile, import.meta.url));
@@ -224,7 +228,7 @@ export function runChecks(directory) {
     });
     if (result.error) throw new Error('Public checks did not finish within the execution limits.');
     process.stderr.write(result.stdout);
-    const after = captureChanges(root, session.baseline);
+    const after = captureChanges(root, session.baseline, exerciseRoots);
     if (after.untrackedFiles || after.patchSha256 !== before.patchSha256) throw new Error('Interview files changed during the checks. Run them again.');
     const passed = result.status === 0;
     const cases = Number(/^# tests (\d+)$/m.exec(result.stdout)?.[1] ?? 0);
@@ -235,8 +239,8 @@ export function runChecks(directory) {
 }
 
 export function submitEvidence(directory) {
-    const { root, session } = readSession(directory);
-    const status = publicStatus(root, session);
+    const { root, session, definition } = readSession(directory);
+    const status = publicStatus(root, session, definition);
     if (!status.check?.passed || !status.changedFiles) throw new Error('Make a change and run the public checks on the current diff before submitting.');
     if (status.submitted) return getReport(directory);
     const submission = { patchSha256: status.patchSha256, submittedAt: new Date().toISOString() };
@@ -246,7 +250,7 @@ export function submitEvidence(directory) {
 
 export function getReport(directory) {
     const { root, session, definition } = readSession(directory);
-    const status = publicStatus(root, session);
+    const status = publicStatus(root, session, definition);
     return {
         ...status,
         submittedAt: status.submitted ? session.submission.submittedAt : null,

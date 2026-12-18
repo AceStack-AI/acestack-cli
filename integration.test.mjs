@@ -11,7 +11,7 @@ test('public package can open every pinned baseline', () => {
     assert.match(cli('doctor').git, /^git version /);
     const tasks = cli('tasks');
     assert.equal(tasks.filter(task => !task.publicStarter).length, 10);
-    assert.ok(tasks.filter(task => task.publicStarter).length >= 4);
+    assert.equal(tasks.filter(task => task.publicStarter).length, 16);
     const root = mkdtempSync(join(tmpdir(), 'acestack-cli-test-'));
     try {
         for (const task of tasks) {
