@@ -3,7 +3,7 @@
 This package runs original, pinned repository exercises. It requires Node 22 or newer and Git. The verified environment is macOS with Node 22 and 24 and Git 2.52.0.
 
 ```sh
-npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.3/acestackai-repository-interview-0.1.3.tgz
+npm install --global https://github.com/AceStack-AI/acestack-cli/releases/download/v0.1.4/acestackai-repository-interview-0.1.4.tgz
 acestack doctor
 ```
 
@@ -117,3 +117,10 @@ The first form is for Codex, the second is the stdio configuration shape for Cla
 Codex 0.146.0 used isolated stdio configuration to repeat the cohort rollout scenario on the integrated preview. It checked the pin, edited the checkout, passed four public checks, synchronized the receipt and retrieved the defense prompt. An earlier native receipt also has a linked browser defense and local model score in Progress. The generic MCP integration verified initialization, tool discovery, reads and invalid-input rejection. Claude Code and Cursor still await native verification.
 
 Use [the native MCP setup guide](MCP.md) to connect Codex, Claude Code or Cursor to the current checkout.
+
+## Multi-module projects
+
+- [AI Product Workbench](https://github.com/AceStack-AI/ai-product-workbench) — recover assistant confirmations or block a rollout when one cohort fails.
+- [RAG Support Service](https://github.com/AceStack-AI/rag-support-service) — bind answers to active versioned evidence or repair an incremental index.
+
+Use `acestack tasks` for the exact IDs, versions and public pins. The CLI fetches the project from GitHub for the initial checkout. The project and supplied checks run locally after checkout. Sync records the local check result in the linked account session.

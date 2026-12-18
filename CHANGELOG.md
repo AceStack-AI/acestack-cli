@@ -9,3 +9,8 @@ Initial public source and GitHub release. The client opens ten pinned Quick Labs
 - Start a Quick Lab directly from its public GitHub repository with `--from-github`. The CLI checks the exact commit before opening it. The offline starter remains available.
 - Filter the task list by `--role` and select an explicit scenario version with `TASK_ID/v1`.
 - Require certificate validation when pairing over HTTPS. Document native MCP setup with a local checkout.
+
+## v0.1.4
+
+- Open four exact projects from AI Product Workbench and RAG Support Service.
+- Run the packaged public regression for the selected project against its checked-out source.

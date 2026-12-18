@@ -1,3 +1,5 @@
+import projects from './project-scenarios.json' with { type: 'json' };
+
 export const scenario = Object.freeze({
     id: 'retrieve-current-policy',
     version: 1,
@@ -308,11 +310,12 @@ const definitions = [
     },
 ];
 
-export const getPublicStarter = ({ id, baselineSha }) => ({
+export const getPublicStarter = ({ id, baselineSha, publicStarter }) => publicStarter ?? ({
     repositoryUrl: `https://github.com/AceStack-AI/${id}`,
     tag: 'training-v1',
     baselineSha,
 });
 
-export const listScenarios = () => definitions.map(({ brief }) => ({ ...brief, starter: getPublicStarter(brief) }));
-export const getScenarioDefinition = (id) => definitions.find(({ brief }) => brief.id === id);
+const exercises = [...definitions, ...projects];
+export const listScenarios = () => exercises.map(({ brief }) => ({ ...brief, starter: getPublicStarter(brief) }));
+export const getScenarioDefinition = (id) => exercises.find(({ brief }) => brief.id === id);

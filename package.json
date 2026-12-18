@@ -1,6 +1,6 @@
 {
   "name": "@acestackai/repository-interview",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -16,6 +16,8 @@
     "session.mjs",
     "mcp.mjs",
     "scenario.mjs",
+    "project-scenarios.json",
+    "project-checks",
     "starter",
     "evaluation-starter",
     "notification-starter",

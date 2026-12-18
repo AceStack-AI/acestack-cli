@@ -1,0 +1,170 @@
+[
+  {
+    "brief": {
+      "id": "recover-confirmed-handoff",
+      "title": "Recover a confirmed assistant handoff",
+      "version": 1,
+      "family": "AI Product Workbench",
+      "role": "AI Product Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Record at most one handoff for the displayed and approved operation.",
+        "Return the original receipt after a retry, including when the first reply was lost.",
+        "Keep different drafts in one queue independent, and report confirmation status accurately."
+      ],
+      "baselineSha": "4e74078634960ed23bdb76c1f7a5fe1ece511f5c",
+      "followUps": [
+        "Where is the single decision made to record a handoff, and how does it survive retry?",
+        "What does the workbench show when the original reply is lost?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ai-product-workbench",
+        "tag": "handoff-recovery-v1",
+        "baselineSha": "4e74078634960ed23bdb76c1f7a5fe1ece511f5c"
+      }
+    },
+    "publicChecks": "./project-checks/p1/check.test.mjs",
+    "requiredSources": [
+      "src/app/assistant-service.mjs",
+      "src/app/model-adapter.mjs",
+      "src/app/rollout-service.mjs",
+      "src/domain/cohorts.mjs",
+      "src/domain/operations.mjs",
+      "src/domain/rollout.mjs",
+      "src/server.mjs",
+      "src/storage/event-log.mjs",
+      "src/web/client.mjs",
+      "src/web/http.mjs",
+      "src/web/rollout-view.mjs",
+      "src/web/router.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "block-unsafe-cohort-rollout",
+      "title": "Block a rollout when cohort evidence fails",
+      "version": 1,
+      "family": "AI Product Workbench",
+      "role": "AI Product Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Apply the release policy to the aggregate and every required cohort.",
+        "Keep absent or failing evidence visible with a reason against the affected cohort.",
+        "Retain exact boundary behavior and the existing human handoff flow."
+      ],
+      "baselineSha": "abfed9e5947877bf281fc8efd5f0d3774457fbba",
+      "followUps": [
+        "Which fixture distinguishes a healthy aggregate from a failing cohort?",
+        "What evidence would allow you to approve this revision?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ai-product-workbench",
+        "tag": "cohort-rollout-v1",
+        "baselineSha": "abfed9e5947877bf281fc8efd5f0d3774457fbba"
+      }
+    },
+    "publicChecks": "./project-checks/p2/check.test.mjs",
+    "requiredSources": [
+      "src/app/assistant-service.mjs",
+      "src/app/model-adapter.mjs",
+      "src/app/rollout-service.mjs",
+      "src/domain/cohorts.mjs",
+      "src/domain/operations.mjs",
+      "src/domain/rollout.mjs",
+      "src/server.mjs",
+      "src/storage/event-log.mjs",
+      "src/web/client.mjs",
+      "src/web/http.mjs",
+      "src/web/rollout-view.mjs",
+      "src/web/router.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "cite-active-policy-revisions",
+      "title": "Cite only current policy evidence",
+      "version": 1,
+      "family": "RAG Support Service",
+      "role": "Applied AI Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Resolve the current corpus revision before ranking passages.",
+        "Respect the existing audience rules and keep each citation tied to the section used.",
+        "Return no evidence for retired-only matches and preserve valid multi-source answers."
+      ],
+      "baselineSha": "6338f138f4941daf3900ef5d3e1e0da46483a72b",
+      "followUps": [
+        "How did you confirm that the cited revision actually contributed the answer text?",
+        "Which negative control proves that a retired term cannot produce an answer?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/rag-support-service",
+        "tag": "current-policy-v1",
+        "baselineSha": "6338f138f4941daf3900ef5d3e1e0da46483a72b"
+      }
+    },
+    "publicChecks": "./project-checks/r1/check.test.mjs",
+    "requiredSources": [
+      "src/app/index-worker.mjs",
+      "src/app/policy-service.mjs",
+      "src/app/validate-event.mjs",
+      "src/domain/access.mjs",
+      "src/domain/chunk.mjs",
+      "src/domain/citations.mjs",
+      "src/domain/retrieve.mjs",
+      "src/domain/tokenize.mjs",
+      "src/evaluation/cli.mjs",
+      "src/evaluation/report.mjs",
+      "src/server.mjs",
+      "src/storage/corpus.mjs",
+      "src/storage/index.mjs",
+      "src/web/http.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "reconcile-incremental-policy-index",
+      "title": "Reconcile incremental policy index updates",
+      "version": 1,
+      "family": "RAG Support Service",
+      "role": "Applied AI Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Apply document updates and tombstones incrementally by stable ID and revision.",
+        "Ignore repeated and out-of-order events and preserve unrelated index entries.",
+        "Use labelled queries to compare citation evidence before and after the change."
+      ],
+      "baselineSha": "5545ed50e39930f5d36b4e701e90d52a0201e631",
+      "followUps": [
+        "Where do you reject replays and out-of-order events?",
+        "Which check distinguishes incremental repair from a rebuild?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/rag-support-service",
+        "tag": "incremental-ingestion-v1",
+        "baselineSha": "5545ed50e39930f5d36b4e701e90d52a0201e631"
+      }
+    },
+    "publicChecks": "./project-checks/r2/check.test.mjs",
+    "requiredSources": [
+      "src/app/index-worker.mjs",
+      "src/app/policy-service.mjs",
+      "src/app/validate-event.mjs",
+      "src/domain/access.mjs",
+      "src/domain/chunk.mjs",
+      "src/domain/citations.mjs",
+      "src/domain/retrieve.mjs",
+      "src/domain/tokenize.mjs",
+      "src/evaluation/cli.mjs",
+      "src/evaluation/report.mjs",
+      "src/server.mjs",
+      "src/storage/corpus.mjs",
+      "src/storage/index.mjs",
+      "src/web/http.mjs"
+    ]
+  }
+]
