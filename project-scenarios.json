@@ -166,5 +166,513 @@
       "src/storage/index.mjs",
       "src/web/http.mjs"
     ]
+  },
+  {
+    "brief": {
+      "id": "hold-a-cohort-evaluation-regression",
+      "title": "Hold a release when a required cohort regresses",
+      "version": 1,
+      "family": "Evaluation Release Pipeline",
+      "role": "AI Evaluation Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Apply evidence and quality thresholds separately to each required cohort and the aggregate.",
+        "Keep missing comparisons visible and prove the decision with a fixed replay."
+      ],
+      "baselineSha": "ebf7583c08474bce9b6d231b43c4135afeb32807",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/eval-release-pipeline",
+        "tag": "cohort-release-gate-v1",
+        "baselineSha": "ebf7583c08474bce9b6d231b43c4135afeb32807"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/e1/check.test.mjs",
+    "requiredSources": [
+      "src/app/evaluate.mjs",
+      "src/audit/audit-criterion.mjs",
+      "src/audit/report.mjs",
+      "src/audit/spans.mjs",
+      "src/cli.mjs",
+      "src/data/read.mjs",
+      "src/data/schema.mjs",
+      "src/metrics/join.mjs",
+      "src/metrics/slices.mjs",
+      "src/metrics/summary.mjs",
+      "src/policy/gate.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "review-criterion-evidence-spans",
+      "title": "Audit grader claims against their evidence spans",
+      "version": 1,
+      "family": "Evaluation Release Pipeline",
+      "role": "AI Evaluation Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Check whether a verbatim citation supports the awarded requirement.",
+        "Preserve valid shared evidence and partial credit. Send unrelated claims for review."
+      ],
+      "baselineSha": "a1a860f3f8e43e2023a45ab86ebbb3eea85752ea",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/eval-release-pipeline",
+        "tag": "grader-evidence-audit-v1",
+        "baselineSha": "a1a860f3f8e43e2023a45ab86ebbb3eea85752ea"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/e2/check.test.mjs",
+    "requiredSources": [
+      "src/app/evaluate.mjs",
+      "src/audit/audit-criterion.mjs",
+      "src/audit/report.mjs",
+      "src/audit/spans.mjs",
+      "src/cli.mjs",
+      "src/data/read.mjs",
+      "src/data/schema.mjs",
+      "src/metrics/join.mjs",
+      "src/metrics/slices.mjs",
+      "src/metrics/summary.mjs",
+      "src/policy/gate.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "separate-inference-wait-and-compute",
+      "title": "Separate inference wait time from compute",
+      "version": 1,
+      "family": "Inference Gateway",
+      "role": "AI Infrastructure Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Report queue delay and compute duration from the right points in the timeline.",
+        "Count request outcomes once and preserve retries and exact deadlines in the trace."
+      ],
+      "baselineSha": "f4d3d099dab840f9b1444bc06ab493de6224e9a7",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/inference-gateway",
+        "tag": "inference-timeline-v1",
+        "baselineSha": "f4d3d099dab840f9b1444bc06ab493de6224e9a7"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/i1/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/model.mjs",
+      "src/adapter/retries.mjs",
+      "src/app/simulate.mjs",
+      "src/app/timeline.mjs",
+      "src/app/transitions.mjs",
+      "src/load/cli.mjs",
+      "src/load/clock.mjs",
+      "src/metrics/quantile.mjs",
+      "src/metrics/report.mjs",
+      "src/queue/admission.mjs",
+      "src/queue/slots.mjs",
+      "src/queue/waiting.mjs",
+      "src/server.mjs",
+      "src/web/api.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "recover-inference-worker-capacity",
+      "title": "Bound queueing and recover inference capacity",
+      "version": 1,
+      "family": "Inference Gateway",
+      "role": "AI Infrastructure Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Bound queued jobs, enforce deadlines and give callers a backpressure result.",
+        "Cancel work before or during execution without recording a duplicate outcome."
+      ],
+      "baselineSha": "abdd2b0f285755d74058c8741edcdad583c08fbc",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/inference-gateway",
+        "tag": "inference-recovery-v1",
+        "baselineSha": "abdd2b0f285755d74058c8741edcdad583c08fbc"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/i2/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/model.mjs",
+      "src/adapter/retries.mjs",
+      "src/app/simulate.mjs",
+      "src/app/timeline.mjs",
+      "src/app/transitions.mjs",
+      "src/load/cli.mjs",
+      "src/load/clock.mjs",
+      "src/metrics/quantile.mjs",
+      "src/metrics/report.mjs",
+      "src/queue/admission.mjs",
+      "src/queue/slots.mjs",
+      "src/queue/waiting.mjs",
+      "src/server.mjs",
+      "src/web/api.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "reconcile-customer-import-receipts",
+      "title": "Reconcile corrections in a customer worklist",
+      "version": 1,
+      "family": "Customer Delivery Connector",
+      "role": "Forward Deployed Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Reconcile the latest revision per business ID in the allowed tenant and reporting window.",
+        "Keep operator counts, review work and invalid receipts consistent."
+      ],
+      "baselineSha": "98a5173ee52e3bbb22ebf52cda3d1576f71e70df",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/customer-delivery-connector",
+        "tag": "customer-reconciliation-v1",
+        "baselineSha": "98a5173ee52e3bbb22ebf52cda3d1576f71e70df"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/f1/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/current.mjs",
+      "src/adapter/legacy.mjs",
+      "src/adapter/normalize.mjs",
+      "src/app/connector.mjs",
+      "src/app/importer.mjs",
+      "src/app/operator.mjs",
+      "src/app/reconcile.mjs",
+      "src/cli.mjs",
+      "src/domain/record.mjs",
+      "src/domain/window.mjs",
+      "src/server.mjs",
+      "src/storage/receipts.mjs",
+      "src/web/reports.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "keep-pickup-feeds-compatible",
+      "title": "Keep old and new pickup feeds compatible",
+      "version": 1,
+      "family": "Customer Delivery Connector",
+      "role": "Forward Deployed Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Normalize both schema versions and reject competing fields that disagree.",
+        "Preserve valid legacy records, idempotent replay, and an actionable error queue."
+      ],
+      "baselineSha": "009ebcce998e92c1051bdf32e2f267382a730f48",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/customer-delivery-connector",
+        "tag": "connector-compatibility-v1",
+        "baselineSha": "009ebcce998e92c1051bdf32e2f267382a730f48"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/f2/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/current.mjs",
+      "src/adapter/legacy.mjs",
+      "src/adapter/normalize.mjs",
+      "src/app/connector.mjs",
+      "src/app/importer.mjs",
+      "src/app/operator.mjs",
+      "src/app/reconcile.mjs",
+      "src/cli.mjs",
+      "src/domain/record.mjs",
+      "src/domain/window.mjs",
+      "src/server.mjs",
+      "src/storage/receipts.mjs",
+      "src/web/reports.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "resume-after-approved-tool-effect",
+      "title": "Resume after an approved tool effect",
+      "version": 1,
+      "family": "Agent Workflow Runtime",
+      "role": "Agent Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Recover the receipt after checkpoint loss without repeating the synthetic side effect.",
+        "Keep approval bound to the exact current operation and preserve cancellation."
+      ],
+      "baselineSha": "5fe4e6482d2c57d1d273d95d676dcdeca59371e2",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/agent-workflow-runtime",
+        "tag": "approved-agent-recovery-v1",
+        "baselineSha": "5fe4e6482d2c57d1d273d95d676dcdeca59371e2"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/a1/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/desk.mjs",
+      "src/adapter/fixture.mjs",
+      "src/app/execute.mjs",
+      "src/app/runtime.mjs",
+      "src/app/trace.mjs",
+      "src/cli.mjs",
+      "src/domain/approval.mjs",
+      "src/domain/state.mjs",
+      "src/protocol/catalog.mjs",
+      "src/protocol/response.mjs",
+      "src/storage/checkpoints.mjs",
+      "src/storage/effects.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "validate-agent-tool-response",
+      "title": "Validate the exact tool response",
+      "version": 1,
+      "family": "Agent Workflow Runtime",
+      "role": "Agent Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Validate that the result belongs to the selected tool and current session.",
+        "Keep real temporary failures retryable and stop on invalid success envelopes."
+      ],
+      "baselineSha": "a467493bf7d3cde83e1749735169cdb4203baa44",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/agent-workflow-runtime",
+        "tag": "typed-tool-result-v1",
+        "baselineSha": "a467493bf7d3cde83e1749735169cdb4203baa44"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/a2/check.test.mjs",
+    "requiredSources": [
+      "src/adapter/desk.mjs",
+      "src/adapter/fixture.mjs",
+      "src/app/execute.mjs",
+      "src/app/runtime.mjs",
+      "src/app/trace.mjs",
+      "src/cli.mjs",
+      "src/domain/approval.mjs",
+      "src/domain/state.mjs",
+      "src/protocol/catalog.mjs",
+      "src/protocol/response.mjs",
+      "src/storage/checkpoints.mjs",
+      "src/storage/effects.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "select-ci-for-notice-contract",
+      "title": "Make CI exercise the changed notice contract",
+      "version": 1,
+      "family": "Service Notice Board",
+      "role": "AI-native Software Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Reject a stale client acknowledgement without changing the notice.",
+        "Ensure the affected integration test runs and that an empty or failed run cannot pass."
+      ],
+      "baselineSha": "f273077a3e59d341e1af49a8757c575d6454f95b",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ai-native-app-codebase",
+        "tag": "affected-notice-checks-v1",
+        "baselineSha": "f273077a3e59d341e1af49a8757c575d6454f95b"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/s1/check.test.mjs",
+    "requiredSources": [
+      "src/app/notices.mjs",
+      "src/ci/check.mjs",
+      "src/ci/map.mjs",
+      "src/ci/report.mjs",
+      "src/cli/start.mjs",
+      "src/domain/revision.mjs",
+      "src/http/json.mjs",
+      "src/http/router.mjs",
+      "src/startup/app.mjs",
+      "src/startup/config.mjs",
+      "src/startup/listener.mjs",
+      "src/storage/notices.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "initialize-notice-board-before-ready",
+      "title": "Start the notice board with reliable readiness",
+      "version": 1,
+      "family": "Service Notice Board",
+      "role": "AI-native Software Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Load and validate configuration before binding and report the operating system’s chosen port.",
+        "Keep readiness tied to initialization and release the listener after a failed startup."
+      ],
+      "baselineSha": "e0047746f2d5b1bfdfa78f33a99f00d3c361a954",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ai-native-app-codebase",
+        "tag": "notice-board-startup-v1",
+        "baselineSha": "e0047746f2d5b1bfdfa78f33a99f00d3c361a954"
+      },
+      "requiredRuntime": "Node.js 22+ and Git"
+    },
+    "publicChecks": "./project-checks/s2/check.test.mjs",
+    "requiredSources": [
+      "src/app/notices.mjs",
+      "src/ci/check.mjs",
+      "src/ci/map.mjs",
+      "src/ci/report.mjs",
+      "src/cli/start.mjs",
+      "src/domain/revision.mjs",
+      "src/http/json.mjs",
+      "src/http/router.mjs",
+      "src/startup/app.mjs",
+      "src/startup/config.mjs",
+      "src/startup/listener.mjs",
+      "src/storage/notices.mjs"
+    ]
+  },
+  {
+    "brief": {
+      "id": "fit-dispatch-model-without-leakage",
+      "title": "Fit a dispatch model without validation leakage",
+      "version": 1,
+      "family": "ML Training and Serving Lab",
+      "role": "ML Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Fit scaling and imputation exclusively on the chronological training fold.",
+        "Apply the transform to held-out evidence and preserve reproducible metrics."
+      ],
+      "baselineSha": "7ade03a955e40f02afd68ac21bd15e6c09e22cab",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ml-training-serving-lab",
+        "tag": "chronological-ml-fit-v1",
+        "baselineSha": "7ade03a955e40f02afd68ac21bd15e6c09e22cab"
+      },
+      "requiredRuntime": "Python 3.11+ and Git"
+    },
+    "publicChecks": "./project-checks/m1/check.test.mjs",
+    "requiredSources": [
+      "ml_lab/__init__.py",
+      "ml_lab/cli.py",
+      "ml_lab/dataset.py",
+      "ml_lab/evaluate.py",
+      "ml_lab/http.py",
+      "ml_lab/model.py",
+      "ml_lab/monitor.py",
+      "ml_lab/preprocess.py",
+      "ml_lab/registry.py",
+      "ml_lab/schema.py",
+      "ml_lab/serve.py",
+      "ml_lab/split.py",
+      "ml_lab/train.py"
+    ],
+    "exerciseRoots": [
+      "ml_lab",
+      "tests",
+      "notebooks"
+    ]
+  },
+  {
+    "brief": {
+      "id": "restore-compatible-dispatch-model",
+      "title": "Restore a compatible dispatch model",
+      "version": 1,
+      "family": "ML Training and Serving Lab",
+      "role": "ML Engineer",
+      "durationMinutes": 50,
+      "aiPolicy": "optional",
+      "requirements": [
+        "Reject incompatible feature requests before inference.",
+        "Restore the most recent healthy compatible model in the same lineage without altering previous evidence."
+      ],
+      "baselineSha": "a4a18f50502d9df3628479153e7d4772b549c395",
+      "followUps": [
+        "Which failing case best isolates the changed behavior?",
+        "Which existing behavior did you check after the change?"
+      ],
+      "publicStarter": {
+        "repositoryUrl": "https://github.com/AceStack-AI/ml-training-serving-lab",
+        "tag": "compatible-model-rollback-v1",
+        "baselineSha": "a4a18f50502d9df3628479153e7d4772b549c395"
+      },
+      "requiredRuntime": "Python 3.11+ and Git"
+    },
+    "publicChecks": "./project-checks/m2/check.test.mjs",
+    "requiredSources": [
+      "ml_lab/__init__.py",
+      "ml_lab/cli.py",
+      "ml_lab/dataset.py",
+      "ml_lab/evaluate.py",
+      "ml_lab/http.py",
+      "ml_lab/model.py",
+      "ml_lab/monitor.py",
+      "ml_lab/preprocess.py",
+      "ml_lab/registry.py",
+      "ml_lab/schema.py",
+      "ml_lab/serve.py",
+      "ml_lab/split.py",
+      "ml_lab/train.py"
+    ],
+    "exerciseRoots": [
+      "ml_lab",
+      "tests",
+      "notebooks"
+    ]
   }
 ]
